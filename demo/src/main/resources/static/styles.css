@@ -1,0 +1,106 @@
+:root {
+    --bg-dark: #252e38;
+    --header-dark: #1b2229;
+    --row-border: #313d4a;
+    --accent-teal: #3ba395;
+    --text-white: #ffffff;
+}
+
+body {
+    font-size: 20px;
+    font-family: sans-serif;
+    background-color: #5abab9;
+    color: white;
+}
+
+input {
+    padding: 8px 16px;
+    border-radius: 15px;
+}
+
+a {
+    color: black;
+    text-decoration: round(2px);
+    font-style: italic;
+}
+
+button {
+    padding: 8px 16px;
+    background-color: var(--bg-dark);
+    color: cornflowerblue;
+    border-radius: 10px;
+}
+
+select {
+    padding: 8px 16px;
+    background-color: var(--bg-dark);
+    color: cornflowerblue;
+    border-radius: 10px;
+}
+
+.warning {
+    color: #ff130e;
+}
+
+header div {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+div {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.table-container {
+    display: flex;
+    flex-direction: column;
+    /*justify-content: center;*/
+    align-items: center;
+    padding: 20px;
+}
+
+.custom-table {
+    background-color: var(--bg-dark);
+    width: 50%;
+    border-collapse: collapse;
+    color: var(--text-white);
+}
+
+/* Header */
+.custom-table th {
+    background-color: var(--header-dark);
+    text-align: left;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* Body Cells */
+.custom-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--row-border);
+}
+
+.action-cell {
+    text-align: center;
+    width: 100px;
+}
+
+/* Button Style */
+.custom-table button {
+    background-color: var(--accent-teal);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.custom-table button:hover {
+    background-color: #2d867a;
+}
+

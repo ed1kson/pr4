@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>student list</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+<!--    <link rel="stylesheet" type="text/css" href="../static/styles.css">-->
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Головна</h1>
+    </div>
+</header>
+
+<div>
+    <h1>Пошук</h1>
+    <a href="/api">Повернутися</a>
+    <form action="/api/search" method="get">
+        <input type="text" name="data" placeholder="Пошук">
+        <select name="type">
+            <option value="name">По імені</option>
+            <option value="email">По пошті</option>
+            <option value="age">По віку</option>
+        </select>
+        <button type="submit">Знайти</button>
+    </form>
+
+    <p></p>
+    <a href="/api/add">Додати студента</a>
+
+
+</div>
+
+
+    <div class="table-container">
+        <h1 style="">Список студентів</h1>
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Ім'я</th>
+                <th>email</th>
+                <th>Вік</th>
+            </tr>
+        </thead>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.getName()}"></td>
+            <td th:text="${student.getEmail()}"></td>
+            <td th:text="${student.getAge()}"></td>
+            <td class="action-cell">
+                <form th:action="@{/api/student/{id}(id=${student.id})}" th:object="${student}" method="get">
+                    <button type="submit">Info</button>
+                </form>
+            </td>
+            <td class="action-cell">
+                <form th:action="@{/api/delete/{id}(id=${student.id})}" th:object="${student}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+            <td class="action-cell">
+                <form th:action="@{/api/update/{id}(id=${student.id})}" th:object="${student}" method="get">
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+
+    </table>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>update student</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+<!--    <link rel="stylesheet" type="text/css" href="../static/styles.css">-->
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Оновити</h1>
+    </div>
+</header>
+
+<div>
+    <h1>Введіть інформацію про студента</h1>
+
+    <form th:action="@{/api/update}" th:object="${student}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        Name: <input type="text" th:field="*{name}"/>
+        <div class="warning" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        <br></br>
+        Age: <input type="number" th:field="*{age}"/>
+        <div  class="warning" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+        <br></br>
+        Email: <input type="email" th:field="*{email}"/>
+        <div  class="warning" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        <br></br>
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+
+</html>

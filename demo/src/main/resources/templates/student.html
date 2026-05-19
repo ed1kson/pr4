@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Info</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+<!--    <link rel="stylesheet" type="text/css" href="../static/styles.css">-->
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Інформація про студента</h1>
+    </div>
+</header>
+
+<div>
+    <h1 th:text="${student.name}"></h1>
+    <p>email: <span th:text="${student.email}"></span></p>
+    <p>age: <span th:text="${student.age}"></span></p>
+    <p>id: <span th:text="${student.id}"></span></p>
+    <a href="/api">Повернутися на головну</a>
+</div>
+</body>
+
+</html>
